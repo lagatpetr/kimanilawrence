@@ -26,11 +26,11 @@ function subscribe(onChange: () => void) {
 }
 
 function darkMode() {
-  return document.documentElement.dataset.theme === "dark";
+  return document.documentElement.dataset.theme !== "light";
 }
 
 export function ThemeToggle() {
-  const dark = useSyncExternalStore(subscribe, darkMode, () => false);
+  const dark = useSyncExternalStore(subscribe, darkMode, () => true);
 
   function toggle() {
     const theme = darkMode() ? "light" : "dark";

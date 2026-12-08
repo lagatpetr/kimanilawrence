@@ -21,8 +21,8 @@ export function SiteFooter() {
           <span><Mail size={16} aria-hidden /><EmailLink /></span>
         </address>
         <div className="social-links">
-          <a className="icon-button social-icon" href={linkedInHref} aria-label="LinkedIn">in</a>
-          <a className="icon-button social-icon" href={facebookHref} aria-label="Facebook">f</a>
+          <a className="icon-button social-icon social-linkedin" href={linkedInHref} aria-label="LinkedIn" />
+          <a className="icon-button social-icon social-facebook" href={facebookHref} aria-label="Facebook" />
         </div>
       </div>
     </footer>

@@ -1,10 +1,27 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { FloatingWhatsApp, SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { facebookHref, getContactEmail, linkedInHref, phone } from "@/lib/contact";
 import { description, name } from "@/lib/site";
 import "./globals.css";
+
+const geist = localFont({
+  src: "../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+  variable: "--font-geist",
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
+
+const manrope = localFont({
+  src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+  variable: "--font-manrope",
+  weight: "200 800",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
 
 const canonicalUrl = process.env.SITE_URL || undefined;
 
@@ -42,7 +59,7 @@ const restoreTheme = `try {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-KE" suppressHydrationWarning>
+    <html lang="en-KE" className={`${geist.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJson }} />
