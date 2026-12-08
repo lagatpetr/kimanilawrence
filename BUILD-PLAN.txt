@@ -1,0 +1,67 @@
+LAWRENCE KIMANI PORTFOLIO
+
+The standalone project will use Next.js App Router, TypeScript and Tailwind
+CSS, with file-based MDX content and a Vercel deployment guide.
+
+STAGES
+
+1. Confirm the plan and folder structure. This is the current stage.
+2. Create the project configuration, responsive site shell and home page.
+3. Add the remaining portfolio pages, 13 project detail pages and resources.
+4. Add contact delivery, Claude features, search, resource download counts and
+   community signup. Verify the core flows and provide deployment instructions.
+
+CONTACT
+
+Display Phone and WhatsApp as 0723 576 492.
+Phone link: tel:+254723576492
+WhatsApp link: https://wa.me/254723576492
+WhatsApp message: Hello Lawrence, I found your portfolio and would like to talk about a training.
+Email: lawrence.kamau3@gmail.com
+Email link: mailto:lawrence.kamau3@gmail.com
+Resend recipient configuration: CONTACT_TO_EMAIL, with the supplied address
+in .env.example.
+LinkedIn: https://www.linkedin.com/in/lawrence-kimani-82b83a391
+Facebook: https://www.facebook.com/cellebu
+
+Open to collaboration in AI in Education, teacher professional development,
+ICT integration, digital literacy, EdTech, training and facilitation,
+curriculum innovation, AI literacy, and capacity building.
+
+Provide five contact cards with copy and open controls. Include phone, email
+and social icons in the shared footer, WhatsApp in a floating button, and
+Book a Training in the shared header, linking directly to the contact form.
+Include a Prefer WhatsApp? button below the form. Build the visible email link
+on the client. Include a JSON-escaped email in the Person structured data
+alongside the name, phone and social URLs. This keeps the literal address out
+of the initial HTML while the structured data remains publicly readable.
+
+PROJECT STRUCTURE
+
+app/                 Public pages, shared layout, sitemap and robots metadata
+app/api/             Claude, Resend, downloads and community route handlers
+components/          Layout, contact, AI, portfolio and resource components
+content/projects/    One MDX file per project
+content/resources/   One MDX file per resource
+lib/                 Contact configuration, content loading and server services
+public/images/       Portfolio and evidence assets
+public/downloads/    Downloadable resource files
+
+The initial folder setup contains no application code. Continue with one
+group of files at a time when requested.
+
+EDITING PORTFOLIO CONTENT
+
+Copy an existing MDX file in content/projects/ or content/resources/ and give
+the new file a lowercase, hyphen-separated name. Keep title, summary and
+category, and use order to control placement. Projects also need role and
+the What I did and Impact sections. Supply a verified date and venue when
+available. The page URL comes from the project filename. The downloadable
+Markdown version of a resource comes from the same MDX file as its preview,
+so write resource text in plain Markdown for the best download experience.
+Add only trusted source files to the content folders and rebuild after edits.
+
+Replace gallery illustrations in lib/gallery.ts and add the approved photos to
+public/images/. Update the alt text and caption for each photo. Replace the
+document placeholders in app/awards-and-evidence/page.tsx and the testimonial
+placeholder in app/training-and-impact/page.tsx when you have approved material.
