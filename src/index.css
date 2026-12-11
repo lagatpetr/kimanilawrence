@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Framer authors each component at a fixed breakpoint width (1200 / 810 / 390),
+ * so the exported roots render at that width and sit flush left in a wider
+ * viewport. A published Framer site stretches the breakpoint frame instead, so
+ * do the same here: let each top-level section span the viewport while its own
+ * inner containers keep their max-widths and stay centered.
+ */
+.unframer-page > *,
+.unframer-section > * {
+    width: 100% !important;
+}
+
+/*
+ * Decorative elements -- the hero name ticker here -- are authored wider than
+ * the viewport on purpose so they bleed off both edges. Framer's own frame does
+ * not clip them, so a published page clips at page level. Without this the page
+ * scrolls sideways.
+ * `clip` rather than `hidden`: `hidden` would make this a scroll container and
+ * break `position: sticky` descendants.
+ */
+.unframer-page {
+    overflow-x: clip;
+}
