@@ -800,7 +800,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 												>
 													{_jsx(stdin_default2, {
 														suppressHydrationWarning: true,
-														bGXKran9l: "https://wa.me/254723576492?text=Hello%20Lawrence%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20a%20training.",
+														bGXKran9l: "/contact#book-a-training",
 														E3sMJqdyg: "rgb(0, 0, 0)",
 														height: "100%",
 														id: "lo_6F3KSL",
@@ -819,11 +819,11 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 														...addPropertyOverrides(
 															{
 																akEuD3cu1: {
-																	bGXKran9l: "https://wa.me/254723576492?text=Hello%20Lawrence%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20a%20training.",
+																	bGXKran9l: "/contact#book-a-training",
 																	O1r1SHWDe: "Book a Training",
 																},
 																u4tRAqmvt: {
-																	bGXKran9l: "https://wa.me/254723576492?text=Hello%20Lawrence%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20a%20training.",
+																	bGXKran9l: "/contact#book-a-training",
 																},
 															},
 															baseVariant,

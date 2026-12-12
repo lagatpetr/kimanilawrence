@@ -40,6 +40,7 @@ export default function ProjectDetail({
             className='unframer-section'
             style={{ width: '100%', padding: '0 24px', boxSizing: 'border-box' }}
         >
+            <div className="portfolio-project-back"><a href="/projects">Back to projects</a></div>
             <TitleAndPhotos.Responsive variants={responsive} />
             {project.relatedPhotos && <p className="project-photo-note">Photos from related training sessions.</p>}
             <LeftStack.Responsive variants={responsive} />

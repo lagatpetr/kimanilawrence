@@ -11,8 +11,9 @@ import ProjectDetail from './pages/ProjectDetail'
 import PortfolioGallery from './pages/PortfolioGallery'
 import { NotFoundNotice } from './pages/shared'
 import { findProject } from './cms'
+import { SiteNavigation } from './site-navigation'
+import { AwardsPage, ContactPage, PageHeading, ProjectsPage, TrainingHeading } from './pages/PortfolioPages'
 
-import TopNav from './framer/top-nav'
 import HeroSection from './framer/home-section-1-hero'
 import AboutSection from './framer/home-section-2-about'
 import TestimonialsSection from './framer/home-section-3-testimonials'
@@ -36,11 +37,10 @@ const RESPONSIVE: Record<UnframerBreakpoint, string> = {
 }
 
 /**
- * Footer and Top Nav only have Desktop/Mobile variants, and the layout template
+ * The footer has Desktop/Mobile variants, and the layout template
  * assigns Desktop to BOTH the Desktop and Tablet breakpoints -- so they switch
  * at 810, not 1200. Getting this wrong renders the phone footer stretched to
- * tablet width with its padding collapsed, and a hamburger where the live site
- * shows the full pill nav.
+ * tablet width with its padding collapsed.
  */
 const CHROME_RESPONSIVE: Record<UnframerBreakpoint, string> = {
     base: 'Mobile',
@@ -49,31 +49,6 @@ const CHROME_RESPONSIVE: Record<UnframerBreakpoint, string> = {
     lg: 'Desktop',
     xl: 'Desktop',
     '2xl': 'Desktop',
-}
-
-/**
- * Top Nav variants are compound: "<breakpoint> - <active page>[ - Closed]".
- *
- * Framer serves the detail pages from a different layout template ("Secondary"),
- * which uses the Back variants -- that is why the live project page shows
- * "Back to Projects" rather than the home pill nav.
- */
-const NAV_HOME: Record<UnframerBreakpoint, string> = {
-    base: 'Mobile - Home - Closed',
-    sm: 'Mobile - Home - Closed',
-    md: 'Desktop - Home',
-    lg: 'Desktop - Home',
-    xl: 'Desktop - Home',
-    '2xl': 'Desktop - Home',
-}
-
-const NAV_BACK: Record<UnframerBreakpoint, string> = {
-    base: 'Mobile Back',
-    sm: 'Mobile Back',
-    md: 'Back - Desktop',
-    lg: 'Back - Desktop',
-    xl: 'Back - Desktop',
-    '2xl': 'Back - Desktop',
 }
 
 function Home() {
@@ -91,51 +66,63 @@ function Home() {
     )
 }
 
-/**
- * Routes mirror the table unframer generates (`routes` in
- * src/framer/chunks/chunk-*.js). Framer's own links point at these exact paths:
- * a project card links to "/<slug>", so without the "/:slug" route every card
- * fell through to the home page.
- */
-function renderRoute(pathname: string): ReactNode {
-    const parts = pathname.replace(/\/+$/, '').split('/').filter(Boolean)
-    if (parts.length === 0) return <Home />
+const aliases = new Map([
+    ['/about-me', '/about'],
+    ['/resources', '/tools'],
+    ['/ict-and-digital-education', '/tools'],
+    ['/ai-and-teacher-training', '/training'],
+    ['/training-and-impact', '/training'],
+    ['/teacher-education', '/training'],
+    ['/projects-and-innovations', '/projects'],
+])
 
-    // "/:slug" is the project detail route, but it shares that shape with the
-    // template's static pages (/sign-in, /licensing, ...). Those pages exist in
-    // Framer but their sections are not componentised, so there is nothing to
-    // render for them yet -- resolve against the CMS to tell the two apart.
-    if (parts.length === 1 && findProject(parts[0])) {
-        return <ProjectDetail slug={parts[0]} responsive={RESPONSIVE} />
+function getProjectSlug(path: string) {
+    const [, first, second, extra] = path.split('/')
+    if (!first || extra !== undefined) return undefined
+    if (second === undefined && findProject(first)) return first
+    if (['projects', 'projects-and-innovations'].includes(first) && findProject(second)) return second
+    return undefined
+}
+
+function renderRoute(path: string, projectSlug: string | undefined): ReactNode {
+    if (projectSlug) return <ProjectDetail slug={projectSlug} responsive={RESPONSIVE} />
+
+    switch (path) {
+        case '/': return <Home />
+        case '/about': return <>
+            <div className="portfolio-page"><PageHeading title="About Lawrence Kimani">Educator and AI &amp; Digital Learning Trainer in Nakuru, Kenya.</PageHeading></div>
+            <AboutSection.Responsive variants={RESPONSIVE} />
+        </>
+        case '/tools': return <>
+            <div className="portfolio-page"><PageHeading title="Tools for educators">Explore the digital tools I use for training and classroom practice.</PageHeading></div>
+            <StackSection.Responsive variants={RESPONSIVE} />
+        </>
+        case '/training': return <>
+            <TrainingHeading />
+            <ServicesSection.Responsive variants={RESPONSIVE} />
+            <PricingSection.Responsive variants={RESPONSIVE} />
+        </>
+        case '/projects': return <ProjectsPage />
+        case '/contact': return <ContactPage />
+        case '/gallery': return <PortfolioGallery />
+        case '/awards-and-evidence': return <AwardsPage />
+        default: return <NotFoundNotice what='Page' backHref='/' />
     }
-    return <NotFoundNotice what='Page' backHref='/' />
 }
 
 export default function App() {
     const { pathname, navigate } = usePathRoute()
     useLinkInterception(navigate)
 
-    const isHome = pathname.replace(/\/+$/, '') === ''
-    const navVariants = isHome ? NAV_HOME : NAV_BACK
+    const path = pathname.replace(/\/+$/, '') || '/'
+    const canonicalPath = aliases.get(path) ?? path
+    const projectSlug = getProjectSlug(canonicalPath)
 
     return (
         <UnframerProvider navigate={navigate}>
             <div className='unframer-page' style={{ background: 'white' }}>
-                {/*
-                  * The nav bar spans the full viewport: on the live site the
-                  * "Back - Desktop" element is viewport-wide with backdrop-filter
-                  * blur(10px), so the blur band runs edge to edge as content
-                  * scrolls under it. Centring or padding this wrapper shrink-wraps
-                  * the nav and the blur collapses to the width of the pill.
-                  */}
-                <div
-                    className='unframer-section'
-                    style={{ position: 'sticky', top: 0, zIndex: 50, width: '100%' }}
-                >
-                    <TopNav.Responsive variants={navVariants} />
-                </div>
-
-                {renderRoute(pathname)}
+                <SiteNavigation activePath={projectSlug ? '/projects' : canonicalPath} />
+                <main id="main-content" className="unframer-section">{renderRoute(canonicalPath, projectSlug)}</main>
 
                 {/*
                   * Framer wraps the footer in a "Footer Section" whose padding is

@@ -6,7 +6,7 @@ export function NotFoundNotice({ what, backHref }: { what: string; backHref: str
         <section style={{ width: '100%' }}>
             <div style={{ maxWidth: 1140, margin: '0 auto', padding: 'clamp(48px, 7vw, 110px) 24px' }}>
                 <h1 style={{ fontSize: 'clamp(30px, 5vw, 48px)', margin: 0 }}>{what} not found</h1>
-                <p style={{ marginTop: 14, opacity: 0.7 }}>That entry does not exist in the CMS.</p>
+                <p style={{ marginTop: 14, opacity: 0.7 }}>The page you’re looking for could not be found.</p>
                 <div style={{ marginTop: 26 }}>
                     <BackLink href={backHref}>Go back</BackLink>
                 </div>

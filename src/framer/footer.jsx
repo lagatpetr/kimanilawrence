@@ -5358,11 +5358,11 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 										suppressHydrationWarning={true}
 										links={[
 											{
-												href: "https://lawrence-kimani-portfolio.vercel.app/about-me",
+												href: "/about",
 												implicitPathVariables: void 0,
 											},
 											{
-												href: "https://lawrence-kimani-portfolio.vercel.app/about-me",
+												href: "/about",
 												implicitPathVariables: void 0,
 											},
 										]}
@@ -5450,11 +5450,11 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 										suppressHydrationWarning={true}
 										links={[
 											{
-												href: "https://lawrence-kimani-portfolio.vercel.app/projects-and-innovations",
+												href: "/projects",
 												implicitPathVariables: void 0,
 											},
 											{
-												href: "https://lawrence-kimani-portfolio.vercel.app/projects-and-innovations",
+												href: "/projects",
 												implicitPathVariables: void 0,
 											},
 										]}
@@ -5596,7 +5596,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 												layoutId: "Br02CDC1z",
 												name: "Licensing",
 												nZyVRsMIS:
-													"https://lawrence-kimani-portfolio.vercel.app/resources",
+													"/tools",
 												so_vUSYPk: true,
 												variant: matchVariant("YgvmBcSyw"),
 												width: "100%",
@@ -5940,11 +5940,11 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 																						suppressHydrationWarning={true}
 																						links={[
 																							{
-																								href: "https://lawrence-kimani-portfolio.vercel.app/" + CBI4bK3y7KfXOkKJCL2,
+																								href: "/" + CBI4bK3y7KfXOkKJCL2,
 																								implicitPathVariables: void 0,
 																							},
 																							{
-																								href: "https://lawrence-kimani-portfolio.vercel.app/" + CBI4bK3y7KfXOkKJCL2,
+																								href: "/" + CBI4bK3y7KfXOkKJCL2,
 																								implicitPathVariables: void 0,
 																							},
 																						]}
@@ -6430,181 +6430,6 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 										/>
 									</SmartComponentScopedContainer>
 								</ComponentViewportProvider>
-							</motion3.div>
-							<motion3.div
-								suppressHydrationWarning={true}
-								className={"framer-1ea21wl"}
-								data-framer-cursor={NYhRyWJAi2}
-								data-framer-name={"Credentials"}
-								layoutDependency={layoutDependency}
-								layoutId={"sZEtx6Q5b"}
-							>
-								<RichText
-									suppressHydrationWarning={true}
-									__fromCanvasComponent={true}
-									className={"framer-w83gm1"}
-									data-framer-name={"Made by"}
-									fonts={["GF;Public Sans-regular"]}
-									layoutDependency={layoutDependency}
-									layoutId={"WytsjGNVy"}
-									style={{
-										"--extracted-r6o4lv":
-											"var(--token-d1efab36-84ca-4c47-98a0-f9f61fd3586c, rgb(77, 77, 77))",
-										"--framer-link-text-color": "rgb(0, 153, 255)",
-										"--framer-link-text-decoration": "underline",
-									}}
-									verticalAlignment={"top"}
-									withExternalLayout={true}
-								>
-									<React.Fragment>
-										<motion3.p
-											suppressHydrationWarning={true}
-											style={{
-												"--font-selector": "R0Y7UHVibGljIFNhbnMtcmVndWxhcg==",
-												"--framer-font-family":
-													'"Public Sans", "Public Sans Placeholder", sans-serif',
-												"--framer-text-alignment": "left",
-												"--framer-text-color":
-													"var(--extracted-r6o4lv, var(--token-d1efab36-84ca-4c47-98a0-f9f61fd3586c, rgb(77, 77, 77)))",
-											}}
-										>
-											{"Made by"}
-										</motion3.p>
-									</React.Fragment>
-								</RichText>
-								<RichText
-									suppressHydrationWarning={true}
-									__fromCanvasComponent={true}
-									className={"framer-1w6j9of"}
-									data-framer-cursor={SGMx0xdl32}
-									data-framer-name={"UXUIcristian"}
-									fonts={["GF;Public Sans-700"]}
-									layoutDependency={layoutDependency}
-									layoutId={"ASyRWXC4l"}
-									style={{
-										"--extracted-r6o4lv":
-											"var(--token-d1efab36-84ca-4c47-98a0-f9f61fd3586c, rgb(77, 77, 77))",
-									}}
-									verticalAlignment={"top"}
-									withExternalLayout={true}
-								>
-									<React.Fragment>
-										<motion3.p
-											suppressHydrationWarning={true}
-											style={{
-												"--font-selector": "R0Y7UHVibGljIFNhbnMtNzAw",
-												"--framer-font-family":
-													'"Public Sans", "Public Sans Placeholder", sans-serif',
-												"--framer-font-weight": "700",
-												"--framer-text-alignment": "left",
-												"--framer-text-color":
-													"var(--extracted-r6o4lv, var(--token-d1efab36-84ca-4c47-98a0-f9f61fd3586c, rgb(77, 77, 77)))",
-											}}
-										>
-											<Link
-												suppressHydrationWarning={true}
-												href={"https://www.uihub.design/"}
-												motionChild={true}
-												nodeId={"ASyRWXC4l"}
-												openInNewTab={true}
-												relValues={[]}
-												scopeId={"RFTG7A04t"}
-												smoothScroll={false}
-											>
-												<motion3.a
-													suppressHydrationWarning={true}
-													className={"framer-styles-preset-9oicj0"}
-													data-styles-preset={"EozU4HBO0"}
-												>
-													{"UIhub.design"}
-												</motion3.a>
-											</Link>
-										</motion3.p>
-									</React.Fragment>
-								</RichText>
-								<RichText
-									suppressHydrationWarning={true}
-									__fromCanvasComponent={true}
-									className={"framer-1fcdgtk"}
-									data-framer-name={"in"}
-									fonts={["GF;Public Sans-regular"]}
-									layoutDependency={layoutDependency}
-									layoutId={"v4jtVHYn1"}
-									style={{
-										"--extracted-r6o4lv":
-											"var(--token-d1efab36-84ca-4c47-98a0-f9f61fd3586c, rgb(77, 77, 77))",
-										"--framer-link-text-color": "rgb(0, 153, 255)",
-										"--framer-link-text-decoration": "underline",
-									}}
-									verticalAlignment={"top"}
-									withExternalLayout={true}
-								>
-									<React.Fragment>
-										<motion3.p
-											suppressHydrationWarning={true}
-											style={{
-												"--font-selector": "R0Y7UHVibGljIFNhbnMtcmVndWxhcg==",
-												"--framer-font-family":
-													'"Public Sans", "Public Sans Placeholder", sans-serif',
-												"--framer-text-alignment": "left",
-												"--framer-text-color":
-													"var(--extracted-r6o4lv, var(--token-d1efab36-84ca-4c47-98a0-f9f61fd3586c, rgb(77, 77, 77)))",
-											}}
-										>
-											{"in"}
-										</motion3.p>
-									</React.Fragment>
-								</RichText>
-								<RichText
-									suppressHydrationWarning={true}
-									__fromCanvasComponent={true}
-									className={"framer-196oxkm"}
-									data-framer-cursor={xt2Xgpg4r2}
-									data-framer-name={"Framer"}
-									fonts={["GF;Public Sans-700"]}
-									layoutDependency={layoutDependency}
-									layoutId={"K2SuHvfLt"}
-									style={{
-										"--extracted-r6o4lv":
-											"var(--token-d1efab36-84ca-4c47-98a0-f9f61fd3586c, rgb(77, 77, 77))",
-									}}
-									verticalAlignment={"top"}
-									withExternalLayout={true}
-								>
-									<React.Fragment>
-										<motion3.p
-											suppressHydrationWarning={true}
-											style={{
-												"--font-selector": "R0Y7UHVibGljIFNhbnMtNzAw",
-												"--framer-font-family":
-													'"Public Sans", "Public Sans Placeholder", sans-serif',
-												"--framer-font-weight": "700",
-												"--framer-text-alignment": "left",
-												"--framer-text-color":
-													"var(--extracted-r6o4lv, var(--token-d1efab36-84ca-4c47-98a0-f9f61fd3586c, rgb(77, 77, 77)))",
-											}}
-										>
-											<Link
-												suppressHydrationWarning={true}
-												href={"https://framer.link/cristianmielu"}
-												motionChild={true}
-												nodeId={"K2SuHvfLt"}
-												openInNewTab={true}
-												relValues={[]}
-												scopeId={"RFTG7A04t"}
-												smoothScroll={false}
-											>
-												<motion3.a
-													suppressHydrationWarning={true}
-													className={"framer-styles-preset-9oicj0"}
-													data-styles-preset={"EozU4HBO0"}
-												>
-													{"Framer"}
-												</motion3.a>
-											</Link>
-										</motion3.p>
-									</React.Fragment>
-								</RichText>
 							</motion3.div>
 						</motion3.div>
 					</motion3.div>

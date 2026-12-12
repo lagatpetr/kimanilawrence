@@ -1,47 +1,54 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 
-/**
- * Path routing over the History API -- not hash routing.
- *
- * The route patterns must mirror the table unframer generates (`routes` in
- * src/framer/chunks/chunk-*.js): "/", "/404", "/licensing", "/legal/:slug",
- * "/:slug" and the auth pages. Framer's own links point at those exact paths,
- * so a mismatch silently renders the wrong page -- which is why every project
- * card used to land back on the home page.
- */
-export function usePathRoute() {
-    const [pathname, setPathname] = useState(() => window.location.pathname)
-
-    useEffect(() => {
-        const onPop = () => setPathname(window.location.pathname)
-        window.addEventListener('popstate', onPop)
-        return () => window.removeEventListener('popstate', onPop)
-    }, [])
-
-    const navigate = useCallback((url: string) => {
-        // Leave external links and non-http schemes to the browser.
-        if (/^([a-z]+:)?\/\//i.test(url) || /^(mailto|tel):/i.test(url)) {
-            window.location.href = url
-            return
-        }
-        const target = new URL(url, window.location.origin)
-        if (target.origin !== window.location.origin) {
-            window.location.href = url
-            return
-        }
-        window.history.pushState({}, '', target.pathname + target.search + target.hash)
-        setPathname(target.pathname)
-        window.scrollTo(0, 0)
-    }, [])
-
-    return { pathname, navigate }
+function readRoute() {
+    return { pathname: window.location.pathname, hash: window.location.hash }
 }
 
-/**
- * Not every link inside the Framer components goes through unframer's navigate
- * hook, so catch same-origin anchor clicks that reach the document and route
- * them client-side instead of triggering a full page load.
- */
+export function usePathRoute() {
+    const [route, setRoute] = useState(readRoute)
+
+    useEffect(() => {
+        const syncLocation = () => setRoute(readRoute())
+        window.addEventListener('popstate', syncLocation)
+        window.addEventListener('hashchange', syncLocation)
+        return () => {
+            window.removeEventListener('popstate', syncLocation)
+            window.removeEventListener('hashchange', syncLocation)
+        }
+    }, [])
+
+    useLayoutEffect(() => {
+        if (!route.hash) {
+            window.scrollTo(0, 0)
+            return
+        }
+
+        const findAnchor = () => {
+            const target = document.getElementById(route.hash.slice(1))
+            target?.scrollIntoView({ block: 'start' })
+            return Boolean(target)
+        }
+        if (!findAnchor()) {
+            const frame = window.requestAnimationFrame(findAnchor)
+            return () => window.cancelAnimationFrame(frame)
+        }
+    }, [route])
+
+    const navigate = useCallback((url: string) => {
+        const target = new URL(url, window.location.href)
+        if (target.origin !== window.location.origin) {
+            window.location.assign(target.href)
+            return
+        }
+        if (target.href !== window.location.href) {
+            window.history.pushState({}, '', target.pathname + target.search + target.hash)
+        }
+        setRoute(readRoute())
+    }, [])
+
+    return { ...route, navigate }
+}
+
 export function useLinkInterception(navigate: (url: string) => void) {
     useEffect(() => {
         const onClick = (event: MouseEvent) => {
@@ -49,12 +56,11 @@ export function useLinkInterception(navigate: (url: string) => void) {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
             const anchor = (event.target as HTMLElement | null)?.closest?.('a')
             const href = anchor?.getAttribute('href')
-            if (!anchor || !href || anchor.target === '_blank') return
-            if (href.startsWith('#') || /^(mailto|tel):/i.test(href)) return
-            const url = new URL(href, window.location.origin)
-            if (url.origin !== window.location.origin) return
+            if (!anchor || !href || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return
+            const target = new URL(href, window.location.href)
+            if (target.origin !== window.location.origin) return
             event.preventDefault()
-            navigate(url.pathname + url.search)
+            navigate(target.href)
         }
         document.addEventListener('click', onClick)
         return () => document.removeEventListener('click', onClick)

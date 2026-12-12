@@ -1088,7 +1088,7 @@ var Component2 = /* @__PURE__ */ React2.forwardRef(function (props, ref) {
 										>
 											{_jsx2(stdin_default, {
 												suppressHydrationWarning: true,
-												bGXKran9l: "https://lawrence-kimani-portfolio.vercel.app/about-me",
+												bGXKran9l: "/about",
 												E3sMJqdyg: "rgb(0, 0, 0)",
 												height: "100%",
 												id: "b_dHoM4sS",
