@@ -430,6 +430,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"ySsheSWDf"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>01</span>AI for teachers
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-ka7ffz"}
@@ -474,6 +477,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"FpLIiYYFK"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>02</span>Microsoft 365 and Copilot
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-1e3kmg"}
@@ -518,6 +524,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"gMWH4IUcd"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>03</span>Scratch and coding
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-19d1jpe"}
@@ -562,6 +571,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"Lw56uUPnj"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>04</span>ICT integration
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-hvypfj"}
@@ -606,6 +618,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"t8lifbTpQ"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>05</span>School operations
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-108sb8n"}
@@ -650,6 +665,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"PvMEpab7a"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>06</span>Digital classrooms
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-114079l"}
@@ -694,6 +712,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"ZiciFPT4Z"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>07</span>School communication
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-1r365b6"}
@@ -738,6 +759,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"cmbifVbfH"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>08</span>Curriculum planning
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-1wmprdu"}
@@ -782,6 +806,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"xUeJ_Zw8U"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>09</span>Assessment and differentiation
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-chfpvh"}
@@ -826,6 +853,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"F7KEmCaL_"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>10</span>Peer learning
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-1t87jrx"}
@@ -870,6 +900,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"p9TtUvIm4"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>11</span>Teacher capacity building
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-75v08k"}
@@ -914,6 +947,9 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											layoutDependency={layoutDependency}
 											layoutId={"v9zS800Zp"}
 										>
+									<h3 className="portfolio-service-mobile-heading">
+										<span>12</span>Digital communities
+									</h3>
 											<motion.div
 												suppressHydrationWarning={true}
 												className={"framer-1u5st4s"}

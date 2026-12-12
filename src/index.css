@@ -328,3 +328,50 @@
 @media (max-width: 560px) {
     .portfolio-award { grid-template-columns: minmax(0, 1fr); }
 }
+
+.portfolio-tool-mark {
+    display: block;
+    width: min(100%, clamp(36px, 5vw, 66px));
+    height: min(100%, clamp(36px, 5vw, 66px));
+    margin: auto;
+    object-fit: contain;
+}
+
+.portfolio-service-mobile-heading { display: none; }
+
+@media (max-width: 809px) {
+    .framer-JcgEN.framer-v-1y88brv .framer-1wahxri {
+        gap: 2rem;
+        padding-block: 3rem;
+    }
+
+    .framer-JcgEN.framer-v-1y88brv .framer-fclrog {
+        gap: 1.5rem;
+        padding-inline: 20px;
+    }
+
+    .framer-JcgEN.framer-v-1y88brv .framer-fclrog > [data-framer-name^="Description-"] {
+        height: auto;
+        gap: .65rem;
+        padding: 0 0 1.5rem;
+        align-items: stretch;
+        border-bottom: 1px solid #dedede;
+    }
+
+    .portfolio-service-mobile-heading {
+        display: flex;
+        align-items: baseline;
+        gap: .65rem;
+        width: 100%;
+        scroll-margin-top: 86px;
+        color: #141414;
+        font: 650 1.125rem/1.3 Inter, Arial, sans-serif;
+    }
+
+    .portfolio-service-mobile-heading span {
+        flex: none;
+        color: #a73014;
+        font-size: .9rem;
+        font-variant-numeric: tabular-nums;
+    }
+}
