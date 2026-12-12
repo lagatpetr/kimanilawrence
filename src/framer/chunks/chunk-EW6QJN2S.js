@@ -45,7 +45,7 @@ var Transition = ({ value, children }) => {
 };
 var Variants = motion.create(React.Fragment);
 var getProps = ({ category, cursor, height, id, image1, link, title, width, ...props }) => {
-  return { ...props, ICNMsY4kn: image1 ?? props.ICNMsY4kn ?? { pixelHeight: 3e3, pixelWidth: 4e3, src: "https://framerusercontent.com/images/SEjko8sFzkZhR9ADnVem4dTbY0A.jpg?scale-down-to=512", srcSet: "https://framerusercontent.com/images/SEjko8sFzkZhR9ADnVem4dTbY0A.jpg?scale-down-to=512 512w,https://framerusercontent.com/images/SEjko8sFzkZhR9ADnVem4dTbY0A.jpg?scale-down-to=1024 1024w,https://framerusercontent.com/images/SEjko8sFzkZhR9ADnVem4dTbY0A.jpg?scale-down-to=2048 2048w,https://framerusercontent.com/images/SEjko8sFzkZhR9ADnVem4dTbY0A.jpg 4000w" }, o0gJeVzyE: link ?? props.o0gJeVzyE, okcfqMFba: cursor ?? props.okcfqMFba, tzTTlGluj: title ?? props.tzTTlGluj ?? "Title", Z3HvFC5u4: category ?? props.Z3HvFC5u4 ?? "Category" };
+  return { ...props, ICNMsY4kn: image1 ?? props.ICNMsY4kn ?? { pixelHeight: 347, pixelWidth: 520, src: "/images/portfolio/tech-kidz-panel-thumb.webp", alt: "Speakers at a Tech Kidz Africa event" }, o0gJeVzyE: link ?? props.o0gJeVzyE, okcfqMFba: cursor ?? props.okcfqMFba, tzTTlGluj: title ?? props.tzTTlGluj ?? "Title", Z3HvFC5u4: category ?? props.Z3HvFC5u4 ?? "Category" };
 };
 var createLayoutDependency = (props, variants) => {
   if (props.layoutDependency) return variants.join("-") + props.layoutDependency;

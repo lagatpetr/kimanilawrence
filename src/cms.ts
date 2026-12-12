@@ -10,6 +10,7 @@ export type Project = {
     slug: string
     byId: ById
     Title: string
+    relatedPhotos?: boolean
     'Meta Description'?: string
     Date?: string
     'Image 1'?: CmsImage

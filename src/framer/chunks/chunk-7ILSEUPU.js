@@ -67,7 +67,7 @@ var Transition = ({ value, children }) => {
 };
 var Variants = motion.create(React.Fragment);
 var getProps = ({ height, id, image, name1, quotes, roleAndCompany, width, ...props }) => {
-  return { ...props, FMRg0Hk8F: image ?? props.FMRg0Hk8F ?? { pixelHeight: 192, pixelWidth: 192, src: "/images/teacher-workshop.webp" }, HneCmCV53: roleAndCompany ?? props.HneCmCV53 ?? "Educator and AI & Digital Learning Trainer", ITFEW_G2X: name1 ?? props.ITFEW_G2X ?? "Lawrence Kimani", VT0SYkw2q: quotes ?? props.VT0SYkw2q ?? /* @__PURE__ */ _jsx(React.Fragment, { children: /* @__PURE__ */ _jsx(motion.p, { children: `"Larry's design transformed our website! It's not just gorgeous, but it's incredibly user-friendly too. We've seen a huge jump in leads since launch, and customers love the easy navigation. Larry truly exceeded our expectations!"` }) }) };
+  return { ...props, FMRg0Hk8F: image ?? props.FMRg0Hk8F ?? { pixelHeight: 520, pixelWidth: 520, src: "/images/portfolio/trainer-recognition-thumb.webp", alt: "Lawrence Kimani with his Master Trainer Award" }, HneCmCV53: roleAndCompany ?? props.HneCmCV53 ?? "Educator and AI & Digital Learning Trainer", ITFEW_G2X: name1 ?? props.ITFEW_G2X ?? "Lawrence Kimani", VT0SYkw2q: quotes ?? props.VT0SYkw2q ?? /* @__PURE__ */ _jsx(React.Fragment, { children: /* @__PURE__ */ _jsx(motion.p, { children: `"Larry's design transformed our website! It's not just gorgeous, but it's incredibly user-friendly too. We've seen a huge jump in leads since launch, and customers love the easy navigation. Larry truly exceeded our expectations!"` }) }) };
 };
 var createLayoutDependency = (props, variants) => {
   if (props.layoutDependency) return variants.join("-") + props.layoutDependency;

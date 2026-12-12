@@ -41,6 +41,7 @@ export default function ProjectDetail({
             style={{ width: '100%', padding: '0 24px', boxSizing: 'border-box' }}
         >
             <TitleAndPhotos.Responsive variants={responsive} />
+            {project.relatedPhotos && <p className="project-photo-note">Photos from related training sessions.</p>}
             <LeftStack.Responsive variants={responsive} />
             {/*
               * "CTA Buttons" is deliberately hidden on the Framer page
