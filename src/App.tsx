@@ -8,6 +8,7 @@ import { UnframerProvider } from 'unframer'
 import { usePathRoute, useLinkInterception } from './router'
 import CustomCursor from './CustomCursor'
 import ProjectDetail from './pages/ProjectDetail'
+import PortfolioGallery from './pages/PortfolioGallery'
 import { NotFoundNotice } from './pages/shared'
 import { findProject } from './cms'
 
@@ -85,6 +86,7 @@ function Home() {
             <ServicesSection.Responsive variants={RESPONSIVE} />
             <PricingSection.Responsive variants={RESPONSIVE} />
             <ProjectsSection.Responsive variants={RESPONSIVE} />
+            <PortfolioGallery />
         </>
     )
 }

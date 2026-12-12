@@ -25,3 +25,123 @@
 .unframer-page {
     overflow-x: clip;
 }
+
+.portfolio-gallery {
+    padding: clamp(3.5rem, 8vw, 7rem) 24px 0;
+    color: #141414;
+    font-family: Inter, Arial, sans-serif;
+    scroll-margin-top: 6rem;
+}
+
+.portfolio-gallery-inner {
+    max-width: 1152px;
+    margin: 0 auto;
+}
+
+.portfolio-gallery h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -.055em;
+}
+
+.portfolio-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.75rem, 2.5vw, 1.5rem);
+    margin-top: 1.75rem;
+}
+
+.portfolio-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #e2e2e2;
+    border-radius: 14px;
+    background: #fafafa;
+    text-align: left;
+}
+
+.portfolio-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.portfolio-photo span {
+    display: block;
+    padding: .8rem .9rem;
+    font-size: .95rem;
+    font-weight: 550;
+    line-height: 1.45;
+}
+
+.portfolio-photo:hover span {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+.portfolio-photo:focus-visible,
+.portfolio-photo-dialog button:focus-visible {
+    outline: 2px solid #1d4d87;
+    outline-offset: 3px;
+}
+
+.portfolio-photo-dialog {
+    width: min(56rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    border: 0;
+    padding: 0;
+    border-radius: 14px;
+    background: white;
+    color: #141414;
+}
+
+.portfolio-photo-dialog::backdrop {
+    background: #101010c7;
+}
+
+.portfolio-photo-modal {
+    padding: .85rem;
+}
+
+.portfolio-photo-modal header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .65rem;
+}
+
+.portfolio-photo-modal h3 {
+    font-weight: 650;
+}
+
+.portfolio-photo-modal button {
+    min-height: 44px;
+    border-radius: 8px;
+    background: #f2f2f2;
+    padding: .5rem .85rem;
+}
+
+.portfolio-photo-modal img {
+    width: 100%;
+    max-height: 75dvh;
+    object-fit: contain;
+}
+
+@media (max-width: 809px) {
+    .portfolio-photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 360px) {
+    .portfolio-photo-grid {
+        grid-template-columns: 1fr;
+    }
+}

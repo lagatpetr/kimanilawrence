@@ -410,11 +410,11 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 													suppressHydrationWarning: true,
 													cOxJ7FGW3: addImageAlt(
 														{
-															pixelHeight: 100,
-															pixelWidth: 100,
-															src: "/images/teacher-workshop.webp",
+															pixelHeight: 347,
+															pixelWidth: 520,
+															src: "/images/portfolio/lawrence-presenting-thumb.webp",
 														},
-														"Illustration of three educators collaborating around a laptop",
+														"A speaker holding a microphone at a teacher training event",
 													),
 													height: "100%",
 													id: "fPny9jhMw",
@@ -451,11 +451,11 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 													suppressHydrationWarning: true,
 													cOxJ7FGW3: addImageAlt(
 														{
-															pixelHeight: 100,
-															pixelWidth: 100,
-															src: "/images/coding-workshop.webp",
+															pixelHeight: 347,
+															pixelWidth: 520,
+															src: "/images/portfolio/computing-demonstration-thumb.webp",
 														},
-														"Illustration of adult educators practising block-based coding",
+														"Educators taking part in a computing demonstration",
 													),
 													height: "100%",
 													id: "wlJHGfAuS",
@@ -492,11 +492,11 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 													suppressHydrationWarning: true,
 													cOxJ7FGW3: addImageAlt(
 														{
-															pixelHeight: 100,
-															pixelWidth: 100,
-															src: "/images/digital-classroom.webp",
+															pixelHeight: 391,
+															pixelWidth: 520,
+															src: "/images/portfolio/digital-tools-session-thumb.webp",
 														},
-														"Illustration of teachers preparing a camera and laptop for a digital lesson",
+														"Participants attending digital tools training",
 													),
 													height: "100%",
 													id: "K1JPBLGTz",
