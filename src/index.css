@@ -375,3 +375,135 @@
         font-variant-numeric: tabular-nums;
     }
 }
+
+.tools-and-practices {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 5rem) 24px;
+    color: #141414;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.tools-and-practices h2 {
+    margin: 0 0 1.75rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 650;
+    letter-spacing: -.045em;
+}
+
+.tool-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(.8rem, 2.2vw, 1.5rem);
+}
+
+.tool-card-scene { perspective: 900px; }
+
+.tool-card-surface {
+    transform: rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg));
+    transition: transform .18s ease-out;
+    transform-style: preserve-3d;
+}
+
+.tool-card-body {
+    transform-style: preserve-3d;
+    border: 1px solid #e3e0ef;
+    border-radius: 1.2rem;
+    background: #faf9fe;
+    box-shadow: 0 4px 14px #2b174308;
+}
+
+.tool-card-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+    width: 100%;
+    min-height: 10rem;
+    border-radius: inherit;
+    padding: .9rem .7rem .7rem;
+    font-size: clamp(.9rem, 1.5vw, 1.05rem);
+    font-weight: 650;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    transform-style: preserve-3d;
+}
+
+.tool-card-body h3 { border-radius: inherit; }
+
+.tool-card-button:focus-visible {
+    outline: 2px solid #1d4d87;
+    outline-offset: 3px;
+}
+
+.tool-card-item {
+    display: block;
+    transition: transform .18s ease-out;
+}
+
+.tool-card-scene:has(:focus-visible, [aria-expanded="true"]) .tool-card-item {
+    transform: translateZ(var(--card-item-depth));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tool-card-scene:hover .tool-card-item { transform: translateZ(var(--card-item-depth)); }
+}
+
+.tool-card-button .portfolio-tool-mark {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+
+.tool-card-button .portfolio-tool-mark[src$="/openai.svg"] {
+    width: 4.75rem;
+    height: 4.75rem;
+    margin-block: -.625rem;
+}
+
+.tool-card-chevron {
+    width: .5rem;
+    height: .5rem;
+    margin-block: .1rem .2rem;
+    border-right: 2px solid #635a72;
+    border-bottom: 2px solid #635a72;
+    transform: rotate(45deg);
+}
+
+.tool-card-button[aria-expanded="true"] .tool-card-chevron { transform: rotate(225deg); }
+
+.tool-card-description {
+    margin: 0;
+    padding: 0 1rem 1.15rem;
+    color: #4c4659;
+    font-size: .94rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+.framer-WDtij .framer-tejona,
+.framer-WDtij .framer-ds1vr1 { min-width: 0; }
+
+.framer-WDtij .framer-ds1vr1 .framer-mf1rve {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: .35rem;
+    white-space: normal;
+}
+
+.framer-WDtij .framer-mf1rve .framer-text {
+    white-space: normal;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .tools-and-practices { padding-inline: 16px; }
+    .tool-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tool-card-surface,
+    .tool-card-scene .tool-card-item { transform: none !important; transition: none; }
+}

@@ -14,14 +14,14 @@ import { findProject } from './cms'
 import { SiteNavigation } from './site-navigation'
 import { AwardsPage, ContactPage, PageHeading, ProjectsPage, TrainingHeading } from './pages/PortfolioPages'
 
-import HeroSection from './framer/home-section-1-hero'
-import AboutSection from './framer/home-section-2-about'
-import TestimonialsSection from './framer/home-section-3-testimonials'
-import StackSection from './framer/home-section-4-stack'
-import ServicesSection from './framer/home-section-5-services'
-import PricingSection from './framer/home-section-6-pricing'
-import ProjectsSection from './framer/home-section-7-projects'
-import Footer from './framer/footer'
+import HeroSection from './framer/home-section-1-hero.jsx'
+import AboutSection from './framer/home-section-2-about.jsx'
+import TestimonialsSection from './framer/home-section-3-testimonials.jsx'
+import ToolsAndPractices from './pages/ToolsAndPractices'
+import ServicesSection from './framer/home-section-5-services.jsx'
+import PricingSection from './framer/home-section-6-pricing.jsx'
+import ProjectsSection from './framer/home-section-7-projects.jsx'
+import Footer from './framer/footer.jsx'
 
 /**
  * Section components carry real Desktop/Tablet/Phone variants, matching the
@@ -57,7 +57,7 @@ function Home() {
             <HeroSection.Responsive variants={RESPONSIVE} />
             <AboutSection.Responsive variants={RESPONSIVE} />
             <TestimonialsSection.Responsive variants={RESPONSIVE} />
-            <StackSection.Responsive variants={RESPONSIVE} />
+            <ToolsAndPractices />
             <ServicesSection.Responsive variants={RESPONSIVE} />
             <PricingSection.Responsive variants={RESPONSIVE} />
             <ProjectsSection.Responsive variants={RESPONSIVE} />
@@ -95,7 +95,7 @@ function renderRoute(path: string, projectSlug: string | undefined): ReactNode {
         </>
         case '/tools': return <>
             <div className="portfolio-page"><PageHeading title="Tools for educators">Explore the digital tools I use for training and classroom practice.</PageHeading></div>
-            <StackSection.Responsive variants={RESPONSIVE} />
+            <ToolsAndPractices />
         </>
         case '/training': return <>
             <TrainingHeading />

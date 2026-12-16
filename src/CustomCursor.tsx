@@ -1,114 +1,85 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import { findProject } from './cms'
+import CursorsFramerComponent from './framer/cursors.jsx'
 
-import CursorsFramerComponent from './framer/cursors'
-
-/**
- * Framer's per-element custom cursor.
- *
- * This is NOT a cursor that follows the pointer everywhere. On the published
- * site the badge only appears over the things that opt into it -- hovering a
- * project card shows "View Project" -- and there is no fixed cursor element on
- * the page otherwise. An always-visible badge trailing the pointer across body
- * copy is wrong, and looks it.
- *
- * Framer's custom cursor is a site-level feature, so the exported `Cursors`
- * component renders as an inert div with no tracking and no hover scoping.
- * This supplies both, and leaves the native pointer alone -- the published site
- * keeps `cursor: auto` on the body.
- */
-
-/** Per-frame catch-up factor. Lower = longer, softer trail behind the pointer. */
 const SMOOTHING = 0.22
 
-/** A link is "a project" when it points at a single-segment path. */
-const PROJECT_HREF = /^\/[a-z0-9][a-z0-9-]*$/i
-const NOT_PROJECTS = new Set([
-    '/404',
-    '/licensing',
-    '/sign-in',
-    '/sign-up',
-    '/forgot-password',
-    '/reset-password',
-    '/account',
-])
-
-function isProjectLink(el: Element | null) {
-    const anchor = el?.closest?.('a')
-    const href = anchor?.getAttribute('href')
-    if (!href) return false
-    return PROJECT_HREF.test(href) && !NOT_PROJECTS.has(href)
+function isProjectLink(target: EventTarget | null) {
+    const link = target instanceof Element ? target.closest<HTMLAnchorElement>('a[href]') : null
+    if (!link) return false
+    const url = new URL(link.href, window.location.href)
+    if (url.origin !== window.location.origin) return false
+    const match = /^\/(?:projects(?:-and-innovations)?\/)?([a-z0-9-]+)\/?$/i.exec(url.pathname)
+    return Boolean(match && findProject(match[1]))
 }
 
 export default function CustomCursor() {
     const dotRef = useRef<HTMLDivElement>(null)
-    const [enabled, setEnabled] = useState(false)
-
-    // Framer only shows a custom cursor on hover-capable pointers.
-    useEffect(() => {
-        const noHover = window.matchMedia('(any-hover: none)')
-        const sync = () => setEnabled(!noHover.matches)
-        sync()
-        noHover.addEventListener('change', sync)
-        return () => noHover.removeEventListener('change', sync)
-    }, [])
 
     useEffect(() => {
         const dot = dotRef.current
-        if (!enabled || !dot) return
+        if (!dot) return
 
         const smoothing = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : SMOOTHING
-
-        let targetX = 0
-        let targetY = 0
+        let frame = 0
+        let over = false
         let x = 0
         let y = 0
-        let seen = false
-        let over = false
+        let targetX = 0
+        let targetY = 0
 
-        const onMove = (event: PointerEvent) => {
-            targetX = event.clientX
-            targetY = event.clientY
-            if (!seen) {
-                x = targetX
-                y = targetY
-                seen = true
-            }
-            const nowOver = isProjectLink(event.target as Element | null)
-            if (nowOver !== over) {
-                over = nowOver
-                dot.style.opacity = over ? '1' : '0'
-            }
-        }
-        const hide = () => {
-            over = false
-            dot.style.opacity = '0'
-        }
-
-        let frame = requestAnimationFrame(function tick() {
+        function tick() {
+            frame = 0
             x += (targetX - x) * smoothing
             y += (targetY - y) * smoothing
-            dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
-            frame = requestAnimationFrame(tick)
-        })
+            dot!.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
+            if (Math.abs(targetX - x) > .25 || Math.abs(targetY - y) > .25) {
+                frame = requestAnimationFrame(tick)
+            }
+        }
+
+        function hide() {
+            over = false
+            dot!.style.opacity = '0'
+            cancelAnimationFrame(frame)
+            frame = 0
+        }
+
+        function onMove(event: PointerEvent) {
+            if (event.pointerType !== 'mouse' || !isProjectLink(event.target)) {
+                if (over) hide()
+                return
+            }
+
+            targetX = event.clientX
+            targetY = event.clientY
+            if (!over) {
+                x = targetX
+                y = targetY
+                over = true
+                dot!.style.opacity = '1'
+            }
+            if (!frame) tick()
+        }
 
         window.addEventListener('pointermove', onMove, { passive: true })
-        document.addEventListener('mouseleave', hide)
         window.addEventListener('blur', hide)
-
+        document.addEventListener('mouseleave', hide)
+        document.addEventListener('click', hide)
         return () => {
-            cancelAnimationFrame(frame)
+            hide()
             window.removeEventListener('pointermove', onMove)
-            document.removeEventListener('mouseleave', hide)
             window.removeEventListener('blur', hide)
+            document.removeEventListener('mouseleave', hide)
+            document.removeEventListener('click', hide)
         }
-    }, [enabled])
-
-    if (!enabled) return null
+    }, [])
 
     return (
         <div
             ref={dotRef}
-            aria-hidden='true'
+            aria-hidden="true"
+            data-project-cursor
             style={{
                 position: 'fixed',
                 top: 0,
@@ -120,7 +91,7 @@ export default function CustomCursor() {
                 willChange: 'transform',
             }}
         >
-            <CursorsFramerComponent.Responsive variant='Project Default' />
+            <CursorsFramerComponent.Responsive variant="Project Default" />
         </div>
     )
 }
