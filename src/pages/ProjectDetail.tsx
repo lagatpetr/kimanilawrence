@@ -2,6 +2,7 @@ import type { UnframerBreakpoint } from 'unframer'
 
 import { findProject } from '../cms'
 import { NotFoundNotice } from './shared'
+import { kwaleTrainingAlbum } from './training-albums'
 
 import TitleAndPhotos, {
     __bindCmsFields as bindTitle,
@@ -44,6 +45,23 @@ export default function ProjectDetail({
             <TitleAndPhotos.Responsive variants={responsive} />
             {project.relatedPhotos && <p className="project-photo-note">Photos from related training sessions.</p>}
             <LeftStack.Responsive variants={responsive} />
+            {project.slug === 'experience-ai-kwale' && (
+                <section className="portfolio-page portfolio-content" aria-label="Kwale workshop and launch">
+                    <div className="portfolio-content-grid">
+                        <article className="portfolio-contact-card">
+                            <h2>April workshop photos</h2>
+                            <p>20–21 April 2026 · Waa Comprehensive School, Kwale County</p>
+                            <a className="portfolio-inline-link" href={kwaleTrainingAlbum}>Open the Kwale Google Photos album</a>
+                        </article>
+                        <article className="portfolio-contact-card">
+                            <h2 id="kwale-launch">September Experience AI launch</h2>
+                            <p>20–21 September 2026 · Kwale County</p>
+                            <p>I supported launch activities that connected AI education resources with classroom implementation.</p>
+                            <a className="portfolio-inline-link" href="/awards-and-evidence#portfolio-evidence">See the Experience AI reports</a>
+                        </article>
+                    </div>
+                </section>
+            )}
             {/*
               * "CTA Buttons" is deliberately hidden on the Framer page
               * (visible: false) -- its buttons live inside the Left Stack. It was

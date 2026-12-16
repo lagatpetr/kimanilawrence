@@ -12,6 +12,7 @@ import PortfolioGallery from './pages/PortfolioGallery'
 import { NotFoundNotice } from './pages/shared'
 import { findProject } from './cms'
 import { SiteNavigation } from './site-navigation'
+import { AboutProfile, ClassroomPractice, TeacherResources, TrainingApproach } from './pages/PortfolioContent'
 import { AwardsPage, ContactPage, PageHeading, ProjectsPage, TrainingHeading } from './pages/PortfolioPages'
 
 import HeroSection from './framer/home-section-1-hero.jsx'
@@ -72,11 +73,13 @@ function Home() {
 
 const aliases = new Map([
     ['/about-me', '/about'],
-    ['/resources', '/tools'],
     ['/ict-and-digital-education', '/tools'],
+    ['/ict-digital-education', '/tools'],
+    ['/awards-evidence', '/awards-and-evidence'],
+    ['/projects-innovations', '/projects'],
     ['/ai-and-teacher-training', '/training'],
     ['/training-and-impact', '/training'],
-    ['/teacher-education', '/training'],
+    ['/teacher-education', '/about'],
     ['/projects-and-innovations', '/projects'],
 ])
 
@@ -94,21 +97,31 @@ function renderRoute(path: string, projectSlug: string | undefined): ReactNode {
     switch (path) {
         case '/': return <Home />
         case '/about': return <>
-            <div className="portfolio-page"><PageHeading title="About Lawrence Kimani">Educator and AI &amp; Digital Learning Trainer in Nakuru, Kenya.</PageHeading></div>
+            <div className="portfolio-page">
+                <PageHeading title="About Lawrence Kimani">Educator and AI &amp; Digital Learning Trainer in Nakuru, Kenya.</PageHeading>
+                <a className="portfolio-inline-link" href="#professional-profile">Teaching background and qualifications</a>
+            </div>
             <AboutSection.Responsive variants={RESPONSIVE} />
+            <AboutProfile />
         </>
         case '/tools': return <>
-            <div className="portfolio-page"><PageHeading title="Tools for educators">Explore the digital tools I use for training and classroom practice.</PageHeading></div>
+            <div className="portfolio-page">
+                <PageHeading title="Tools for educators">Explore the digital tools I use for training and classroom practice.</PageHeading>
+                <a className="portfolio-primary-link" href="/resources">Browse Teacher Resources</a>
+            </div>
             <ToolsAndPractices />
+            <ClassroomPractice />
         </>
+        case '/resources': return <TeacherResources />
         case '/training': return <>
             <TrainingHeading />
+            <TrainingApproach />
             <ServicesSection.Responsive variants={RESPONSIVE} />
             <PricingSection.Responsive variants={RESPONSIVE} />
         </>
         case '/projects': return <ProjectsPage />
         case '/contact': return <ContactPage />
-        case '/gallery': return <PortfolioGallery />
+        case '/gallery': return <PortfolioGallery showAlbums />
         case '/awards-and-evidence': return <AwardsPage />
         default: return <NotFoundNotice what='Page' backHref='/' />
     }

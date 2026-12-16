@@ -64,6 +64,18 @@ export function ContactPage() {
                     </ul>
                 </section>
             </div>
+            <section className="portfolio-content portfolio-content-section" aria-labelledby="collaboration">
+                <h2 id="collaboration">Open to Collaboration</h2>
+                <ul className="portfolio-contact-card portfolio-topic-list">
+                    <li>AI in education and AI literacy</li>
+                    <li>Teacher professional development</li>
+                    <li>ICT integration and digital literacy</li>
+                    <li>Educational technology</li>
+                    <li>Training and facilitation</li>
+                    <li>Curriculum innovation</li>
+                    <li>Capacity building</li>
+                </ul>
+            </section>
         </section>
     )
 }
@@ -89,6 +101,37 @@ export function AwardsPage() {
                     <a className="portfolio-inline-link" href="/projects/tech-kidz-africa-programmes">See the Tech Kidz Africa project</a>
                 </div>
             </article>
+            <section className="portfolio-content portfolio-content-section" aria-labelledby="portfolio-evidence">
+                <h2 id="portfolio-evidence">Reports and evidence</h2>
+                <div className="portfolio-content-grid">
+                    <article className="portfolio-contact-card">
+                        <h3>Experience AI</h3>
+                        <ul>
+                            <li>Experience AI Pre &amp; Post Assessment Analysis Report, April 2026</li>
+                            <li>Experience AI Launch Report, Kwale, September 2026</li>
+                        </ul>
+                        <a className="portfolio-inline-link" href="/projects/experience-ai-kwale">View the Kwale project</a>
+                    </article>
+                    <article className="portfolio-contact-card">
+                        <h3>Teacher capacity building</h3>
+                        <ul>
+                            <li>National Capacity Building Training for Trainers of Trainers Report</li>
+                            <li>ICT Integration in Teaching and Learning Facilitator Training documentation</li>
+                        </ul>
+                        <a className="portfolio-inline-link" href="/projects/kpeel-trainers-of-trainers">View the KPEEL project</a>
+                    </article>
+                    <article className="portfolio-contact-card">
+                        <h3>Certificates and teaching materials</h3>
+                        <p>My professional record includes certificates in AI education, digital learning and ICT integration. My teaching evidence includes curriculum materials, lesson plans and assessments.</p>
+                        <a className="portfolio-inline-link" href="/contact">Ask about reports or certificates</a>
+                    </article>
+                    <article className="portfolio-contact-card">
+                        <h3>Photographic evidence</h3>
+                        <p>Workshop photographs document sessions in AI, computing and teacher professional development.</p>
+                        <a className="portfolio-inline-link" href="/gallery#training-albums">Browse the training albums</a>
+                    </article>
+                </div>
+            </section>
         </section>
     )
 }

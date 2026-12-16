@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { trainingAlbums } from './training-albums'
 
 const photos = [
     {
@@ -45,7 +46,7 @@ function photoUrl(photo: Photo) {
     return `/images/portfolio/${photo.file}.webp`
 }
 
-export default function PortfolioGallery() {
+export default function PortfolioGallery({ showAlbums = false }: { showAlbums?: boolean }) {
     const [active, setActive] = useState<Photo>()
     const dialog = useRef<HTMLDialogElement>(null)
     const trigger = useRef<HTMLButtonElement>(null)
@@ -78,6 +79,21 @@ export default function PortfolioGallery() {
                         </button>
                     ))}
                 </div>
+                {showAlbums ? (
+                    <section className="portfolio-content" aria-labelledby="training-albums">
+                        <h2 id="training-albums">Training photo albums</h2>
+                        <ul className="portfolio-content-grid portfolio-album-grid">
+                            {trainingAlbums.map(({ title, date, href }) => (
+                                <li className="portfolio-contact-card" key={href}>
+                                    <a href={href}>{title}</a>
+                                    <p>{date} · Google Photos</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                ) : (
+                    <a className="portfolio-inline-link" href="/gallery#training-albums">Browse training photo albums</a>
+                )}
                 <dialog
                     ref={dialog}
                     className="portfolio-photo-dialog"
