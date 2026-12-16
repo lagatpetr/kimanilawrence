@@ -55,7 +55,9 @@ function Home() {
     return (
         <>
             <HeroSection.Responsive variants={RESPONSIVE} />
-            <AboutSection.Responsive variants={RESPONSIVE} />
+            <div className="home-about unframer-section">
+                <AboutSection.Responsive variants={RESPONSIVE} />
+            </div>
             <TestimonialsSection.Responsive variants={RESPONSIVE} />
             <ToolsAndPractices />
             <ServicesSection.Responsive variants={RESPONSIVE} />

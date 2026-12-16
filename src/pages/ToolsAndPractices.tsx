@@ -1,4 +1,5 @@
-import ThreeDCardDemo from '../components/3d-card-demo'
+import HoloCard from '../components/HoloCard'
+import { ToolMark } from './ToolMark'
 
 const tools = [
     { code: "AI", title: "AI Literacy", description: "Build AI literacy with examples of machine learning and generative AI, practise writing prompts, and check outputs for bias, accuracy and classroom suitability." },
@@ -20,7 +21,9 @@ export default function ToolsAndPractices() {
         <section className="tools-and-practices" aria-labelledby="tools-and-practices-title">
             <h2 id="tools-and-practices-title">Tools and practices</h2>
             <div className="tool-card-grid">
-                {tools.map((tool) => <ThreeDCardDemo key={tool.code} {...tool} />)}
+                {tools.map(({ code, title, description }) => (
+                    <HoloCard key={code} title={title} description={description} icon={<ToolMark code={code} />} />
+                ))}
             </div>
         </section>
     )

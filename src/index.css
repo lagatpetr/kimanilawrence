@@ -376,113 +376,6 @@
     }
 }
 
-.tools-and-practices {
-    max-width: 1200px;
-    margin-inline: auto;
-    padding: clamp(2.5rem, 6vw, 5rem) 24px;
-    color: #141414;
-    font-family: Inter, Arial, sans-serif;
-}
-
-.tools-and-practices h2 {
-    margin: 0 0 1.75rem;
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 650;
-    letter-spacing: -.045em;
-}
-
-.tool-card-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: clamp(.8rem, 2.2vw, 1.5rem);
-}
-
-.tool-card-scene { perspective: 900px; }
-
-.tool-card-surface {
-    transform: rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg));
-    transition: transform .18s ease-out;
-    transform-style: preserve-3d;
-}
-
-.tool-card-body {
-    transform-style: preserve-3d;
-    border: 1px solid #e3e0ef;
-    border-radius: 1.2rem;
-    background: #faf9fe;
-    box-shadow: 0 4px 14px #2b174308;
-}
-
-.tool-card-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: .7rem;
-    width: 100%;
-    min-height: 10rem;
-    border-radius: inherit;
-    padding: .9rem .7rem .7rem;
-    font-size: clamp(.9rem, 1.5vw, 1.05rem);
-    font-weight: 650;
-    line-height: 1.25;
-    text-align: center;
-    cursor: pointer;
-    transform-style: preserve-3d;
-}
-
-.tool-card-body h3 { border-radius: inherit; }
-
-.tool-card-button:focus-visible {
-    outline: 2px solid #1d4d87;
-    outline-offset: 3px;
-}
-
-.tool-card-item {
-    display: block;
-    transition: transform .18s ease-out;
-}
-
-.tool-card-scene:has(:focus-visible, [aria-expanded="true"]) .tool-card-item {
-    transform: translateZ(var(--card-item-depth));
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tool-card-scene:hover .tool-card-item { transform: translateZ(var(--card-item-depth)); }
-}
-
-.tool-card-button .portfolio-tool-mark {
-    width: 3.5rem;
-    height: 3.5rem;
-}
-
-.tool-card-button .portfolio-tool-mark[src$="/openai.svg"] {
-    width: 4.75rem;
-    height: 4.75rem;
-    margin-block: -.625rem;
-}
-
-.tool-card-chevron {
-    width: .5rem;
-    height: .5rem;
-    margin-block: .1rem .2rem;
-    border-right: 2px solid #635a72;
-    border-bottom: 2px solid #635a72;
-    transform: rotate(45deg);
-}
-
-.tool-card-button[aria-expanded="true"] .tool-card-chevron { transform: rotate(225deg); }
-
-.tool-card-description {
-    margin: 0;
-    padding: 0 1rem 1.15rem;
-    color: #4c4659;
-    font-size: .94rem;
-    line-height: 1.5;
-    overflow-wrap: break-word;
-}
-
 .framer-WDtij .framer-tejona,
 .framer-WDtij .framer-ds1vr1 { min-width: 0; }
 
@@ -498,12 +391,142 @@
     text-align: center;
 }
 
-@media (max-width: 700px) {
-    .tools-and-practices { padding-inline: 16px; }
-    .tool-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-about .framer-JqbmI .framer-1mcyge9,
+.home-about .framer-JqbmI.framer-v-wc8xqy .framer-1mcyge9 {
+    padding-top: clamp(2.25rem, 6vw, 5rem);
+}
+
+.tools-and-practices {
+    max-width: 1248px;
+    margin-inline: auto;
+    padding: clamp(3rem, 8vw, 6rem) 24px;
+    color: #141414;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.tools-and-practices h2 {
+    margin: 0 0 clamp(2.5rem, 6vw, 5.5rem);
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 550;
+    text-align: center;
+}
+
+.tool-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.25vw, 1.5rem);
+    margin-inline: auto;
+}
+
+.tool-holo-heading { margin: 0; }
+
+.tool-holo {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 10;
+    border-radius: clamp(1.6rem, 4vw, 3rem);
+    text-align: center;
+    perspective: 1100px;
+    cursor: pointer;
+    touch-action: pan-y;
+}
+
+.tool-holo:focus-visible {
+    outline: 3px solid #4f46a9;
+    outline-offset: 4px;
+}
+
+.tool-holo-tilt,
+.tool-holo-rotor,
+.tool-holo-face {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.tool-holo-tilt {
+    transform: rotateX(var(--holo-tilt-x, 0deg)) rotateY(var(--holo-tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 180ms ease-out;
+}
+
+.tool-holo-rotor {
+    transform-style: preserve-3d;
+    transition: transform 480ms cubic-bezier(.22, .65, .32, 1);
+}
+
+.tool-holo[data-flipped="true"] .tool-holo-rotor { transform: rotateY(180deg); }
+
+.tool-holo-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.1rem, 3vw, 2rem);
+    padding: 1rem;
+    border: clamp(.8rem, 2.2vw, 1.5rem) solid #f4f4ff;
+    background: white;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.tool-holo-front::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at var(--holo-x, 50%) var(--holo-y, 50%), #a69cff38, #91e6f327 30%, #f5c7ff21 45%, transparent 70%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+}
+
+.tool-holo-front > * { position: relative; z-index: 1; }
+
+.tool-holo-title {
+    font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.22;
+}
+
+.tool-holo-back {
+    transform: rotateY(180deg);
+    color: #332d42;
+    font-size: clamp(.95rem, 1.8vw, 1.15rem);
+    font-weight: 450;
+    line-height: 1.55;
+}
+
+.tool-holo .portfolio-tool-mark {
+    width: clamp(3.5rem, 7vw, 5rem);
+    height: clamp(3.5rem, 7vw, 5rem);
+    flex: none;
+    margin: 0;
+}
+
+.tool-holo .portfolio-tool-mark[src$="/openai.svg"] {
+    width: clamp(5.25rem, 10vw, 7.25rem);
+    height: clamp(5.25rem, 10vw, 7.25rem);
+    margin-block: clamp(-1.125rem, -1.5vw, -.875rem);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tool-holo:hover .tool-holo-front::after { opacity: 1; }
+}
+
+@media (max-width: 1199px) {
+    .tool-card-grid { max-width: 810px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 809px) {
+    .tools-and-practices { padding-inline: 20px; }
+    .tool-card-grid { max-width: 400px; grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .tool-card-surface,
-    .tool-card-scene .tool-card-item { transform: none !important; transition: none; }
+    .tool-holo-tilt { transform: none; }
+    .tool-holo-tilt,
+    .tool-holo-rotor,
+    .tool-holo-front::after { transition: none; }
 }
