@@ -15,7 +15,7 @@ import { SiteNavigation } from './site-navigation'
 import { AwardsPage, ContactPage, PageHeading, ProjectsPage, TrainingHeading } from './pages/PortfolioPages'
 
 import HeroSection from './framer/home-section-1-hero.jsx'
-import AboutSection from './components/AboutSection'
+import AboutSection from './framer/home-section-2-about.jsx'
 import TestimonialsSection from './framer/home-section-3-testimonials.jsx'
 import ToolsAndPractices from './pages/ToolsAndPractices'
 import ServicesSection from './framer/home-section-5-services.jsx'
@@ -55,7 +55,9 @@ function Home() {
     return (
         <>
             <HeroSection.Responsive variants={RESPONSIVE} />
-            <AboutSection />
+            <div className="home-about unframer-section">
+                <AboutSection.Responsive variants={RESPONSIVE} />
+            </div>
             <div className="home-philosophy unframer-section">
                 <TestimonialsSection.Responsive variants={RESPONSIVE} />
             </div>
@@ -93,7 +95,7 @@ function renderRoute(path: string, projectSlug: string | undefined): ReactNode {
         case '/': return <Home />
         case '/about': return <>
             <div className="portfolio-page"><PageHeading title="About Lawrence Kimani">Educator and AI &amp; Digital Learning Trainer in Nakuru, Kenya.</PageHeading></div>
-            <AboutSection standalone />
+            <AboutSection.Responsive variants={RESPONSIVE} />
         </>
         case '/tools': return <>
             <div className="portfolio-page"><PageHeading title="Tools for educators">Explore the digital tools I use for training and classroom practice.</PageHeading></div>

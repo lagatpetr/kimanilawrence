@@ -15,7 +15,6 @@
   "dependencies": {
     "@emotion/hash": "^0.8.0",
     "@motionone/dom": "^10.18.0",
-    "ogl": "1.0.11",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "unframer": "^4.2.0",
