@@ -9,7 +9,7 @@
  * do the same here: let each top-level section span the viewport while its own
  * inner containers keep their max-widths and stay centered.
  */
-.unframer-page > *,
+.unframer-page > :not(.portfolio-about),
 .unframer-section > * {
     width: 100% !important;
 }
@@ -337,42 +337,81 @@
     object-fit: contain;
 }
 
-.portfolio-service-mobile-heading { display: none; }
-
 @media (max-width: 809px) {
     .framer-JcgEN.framer-v-1y88brv .framer-1wahxri {
-        gap: 2rem;
-        padding-block: 3rem;
+        gap: 1.5rem;
+        padding-block: 2.75rem;
     }
 
     .framer-JcgEN.framer-v-1y88brv .framer-fclrog {
-        gap: 1.5rem;
+        gap: .65rem;
         padding-inline: 20px;
     }
 
     .framer-JcgEN.framer-v-1y88brv .framer-fclrog > [data-framer-name^="Description-"] {
         height: auto;
-        gap: .65rem;
-        padding: 0 0 1.5rem;
+        gap: 0;
+        padding: 0;
         align-items: stretch;
-        border-bottom: 1px solid #dedede;
     }
 
-    .portfolio-service-mobile-heading {
-        display: flex;
-        align-items: baseline;
-        gap: .65rem;
+    .framer-JcgEN.framer-v-1y88brv [data-framer-name^="Services-Scroll-Section-"] {
+        pointer-events: none;
+    }
+
+    .portfolio-service-details {
         width: 100%;
-        scroll-margin-top: 86px;
-        color: #141414;
-        font: 650 1.125rem/1.3 Inter, Arial, sans-serif;
+        border: 1px solid #ebe5e3;
+        border-radius: 14px;
+        background: #fff;
     }
 
-    .portfolio-service-mobile-heading span {
-        flex: none;
+    .portfolio-service-details[open] {
+        border-color: #e7c1b6;
+        background: #fff9f6;
+    }
+
+    .portfolio-service-details summary {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: .75rem;
+        min-height: 52px;
+        padding: .75rem .9rem;
+        border-radius: inherit;
+        cursor: pointer;
+        list-style: none;
+        color: #141414;
+        font: 650 1rem/1.35 Inter, Arial, sans-serif;
+    }
+
+    .portfolio-service-details summary::-webkit-details-marker { display: none; }
+
+    .portfolio-service-number {
         color: #a73014;
-        font-size: .9rem;
+        font-size: .85rem;
         font-variant-numeric: tabular-nums;
+    }
+
+    .portfolio-service-toggle {
+        display: grid;
+        place-items: center;
+        width: 1.65rem;
+        height: 1.65rem;
+        border-radius: 50%;
+        background: #faede8;
+        color: #a73014;
+    }
+
+    .portfolio-service-toggle::before { content: '+'; }
+    .portfolio-service-details[open] .portfolio-service-toggle::before { content: '−'; }
+
+    .portfolio-service-description {
+        padding: 0 .9rem .9rem 2.7rem;
+    }
+
+    .portfolio-service-description [data-framer-component-type="RichTextContainer"] {
+        width: 100%;
     }
 }
 
@@ -391,9 +430,97 @@
     text-align: center;
 }
 
-.home-about .framer-JqbmI .framer-1mcyge9,
-.home-about .framer-JqbmI.framer-v-wc8xqy .framer-1mcyge9 {
-    padding-top: clamp(2.25rem, 6vw, 5rem);
+.portfolio-about {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: calc(100% - 2 * clamp(1rem, 4vw, 3rem));
+    max-width: 1200px;
+    margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+    border: 1px solid #f0e5e0;
+    border-radius: clamp(1.25rem, 3vw, 2rem);
+    background: #fff9f6;
+    color: #141414;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.about-background {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(125deg, #fffaf8 10%, transparent 70%),
+        repeating-linear-gradient(105deg, #c833100b 0 1px, transparent 1px 13px),
+        radial-gradient(ellipse at 95% 0%, #f9e5dc, #f8f3ff 82%);
+}
+
+.about-background .micro-slats {
+    opacity: .23;
+    mask-image: linear-gradient(125deg, transparent 2%, #000 60%);
+}
+
+.portfolio-about-content {
+    padding: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+.portfolio-about h2 {
+    margin: 0 0 clamp(1.25rem, 4vw, 2.5rem);
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 550;
+    letter-spacing: -.04em;
+}
+
+.portfolio-about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.65rem, 2vw, 1.2rem);
+}
+
+.portfolio-about-grid article {
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+    border: 1px solid #f1e6e1;
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 94%);
+}
+
+.portfolio-about-grid h3 {
+    margin: 0 0 .45rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+}
+
+.portfolio-about-grid p {
+    margin: 0;
+    color: #424242;
+    font-size: .975rem;
+    line-height: 1.6;
+}
+
+.portfolio-about-grid p + p { margin-top: .6rem; }
+
+.portfolio-about-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .45rem;
+    margin-top: .75rem;
+    color: #9f2e14;
+    font-size: .95rem;
+    font-weight: 650;
+}
+
+.portfolio-about-link:hover { text-decoration: underline; }
+
+.home-philosophy .framer-7xxe9 .framer-ukufoe,
+.home-philosophy .framer-7xxe9:is(.framer-v-ghs2af, .framer-v-h7bq5v) .framer-ukufoe {
+    height: auto;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+@media (max-width: 809px) {
+    .portfolio-about-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .tools-and-practices {

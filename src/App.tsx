@@ -15,7 +15,7 @@ import { SiteNavigation } from './site-navigation'
 import { AwardsPage, ContactPage, PageHeading, ProjectsPage, TrainingHeading } from './pages/PortfolioPages'
 
 import HeroSection from './framer/home-section-1-hero.jsx'
-import AboutSection from './framer/home-section-2-about.jsx'
+import AboutSection from './components/AboutSection'
 import TestimonialsSection from './framer/home-section-3-testimonials.jsx'
 import ToolsAndPractices from './pages/ToolsAndPractices'
 import ServicesSection from './framer/home-section-5-services.jsx'
@@ -55,14 +55,14 @@ function Home() {
     return (
         <>
             <HeroSection.Responsive variants={RESPONSIVE} />
-            <div className="home-about unframer-section">
-                <AboutSection.Responsive variants={RESPONSIVE} />
+            <AboutSection />
+            <div className="home-philosophy unframer-section">
+                <TestimonialsSection.Responsive variants={RESPONSIVE} />
             </div>
-            <TestimonialsSection.Responsive variants={RESPONSIVE} />
-            <ToolsAndPractices />
-            <ServicesSection.Responsive variants={RESPONSIVE} />
-            <PricingSection.Responsive variants={RESPONSIVE} />
             <ProjectsSection.Responsive variants={RESPONSIVE} />
+            <ToolsAndPractices />
+            <PricingSection.Responsive variants={RESPONSIVE} />
+            <ServicesSection.Responsive variants={RESPONSIVE} />
             <PortfolioGallery />
         </>
     )
@@ -93,7 +93,7 @@ function renderRoute(path: string, projectSlug: string | undefined): ReactNode {
         case '/': return <Home />
         case '/about': return <>
             <div className="portfolio-page"><PageHeading title="About Lawrence Kimani">Educator and AI &amp; Digital Learning Trainer in Nakuru, Kenya.</PageHeading></div>
-            <AboutSection.Responsive variants={RESPONSIVE} />
+            <AboutSection standalone />
         </>
         case '/tools': return <>
             <div className="portfolio-page"><PageHeading title="Tools for educators">Explore the digital tools I use for training and classroom practice.</PageHeading></div>
